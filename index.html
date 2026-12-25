@@ -762,6 +762,75 @@ h1,h2{font-family:var(--serif);letter-spacing:.01em}
 @media(prefers-reduced-motion:reduce){
   .balloon,.string,.float-balloons i{animation:none!important}
 }
+
+/* ===== FINAL QA: responsive hardening (320 / 360 / 390 / 768 / 1440) ===== */
+html,body{max-width:100%}
+img,svg{max-width:100%}
+.lights{width:min(100%,860px)}
+.lights svg{overflow:hidden}
+.dot{width:44px;height:44px;min-height:44px;flex:0 0 auto}
+@media(max-width:640px){
+  .dots{gap:0}
+  .dot{flex:1 1 0;width:auto;max-width:44px;height:44px;min-height:44px}
+  .topbar{padding-top:10px}
+}
+/* bottom nav always reachable, never buried under a tall scene */
+.bottomnav{position:fixed;left:50%;right:auto;transform:translateX(-50%);width:min(1040px,100%);bottom:0}
+body{padding-bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.scene{min-height:min(64dvh,700px)}
+@media(max-width:640px){.scene{min-height:0}}
+/* hold-the-seal must not fight page scroll or text selection on touch */
+.envelope{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button,input,textarea{touch-action:manipulation}
+.envelope{touch-action:none}
+.field input,.field textarea{min-height:48px}
+.field input[type="file"]{font-size:1rem}
+.polaroids{align-items:start;width:min(100%,560px)}
+@media(min-width:760px){.polaroids{width:min(100%,880px)}}
+.letter{width:min(100%,640px)}
+.coupon{width:min(calc(100% - 34px),520px)}
+.reason-deck{width:min(100%,480px)}
+.plate{width:min(94vw,560px)}
+.cake-stage{max-width:100%}
+.face{overflow-y:auto}
+h1,h2,.lede,.chat-bubble,.cake-name,.coupon h3,.face.back p,.wish-card,.polaroid .cap{overflow-wrap:break-word}
+.letter,.coupon,.wish-sealed,.cut-msg{scroll-margin-top:84px;scroll-margin-bottom:118px}
+.modal{overscroll-behavior:contain}
+body.modal-open{overflow:hidden}
+@media(max-width:560px){
+  .gift.open .bow{transform:translate(-72px,-118px) rotate(-50deg)}
+  .gift.open .lid{transform:translate(-64px,-84px) rotate(-34deg)}
+}
+/* phone front scene: whole envelope + tap fallback clear the pinned nav */
+@media(max-width:640px){
+  .scene:first-child{padding-top:6px}
+  .scene:first-child .mascot.small{width:44px}
+  .scene:first-child .chat-bubble{font-size:1.12rem;margin-bottom:8px!important;padding:5px 16px 7px}
+  .scene:first-child .hand-eyebrow{font-size:1.22rem;margin-bottom:4px}
+  .scene:first-child h2{font-size:1.95rem}
+  .scene:first-child .lede{font-size:.95rem;line-height:1.5;margin-top:8px!important}
+  .scene:first-child .envelope-wrap{margin-top:14px}
+  .scene:first-child .envelope{width:min(71vw,420px)}
+  .scene:first-child .tap-hint{margin-top:13px}
+  .scene:first-child .hold-fallback{margin-top:10px}
+}
+/* short / narrow phones: front scene fits without hunting for the envelope */
+@media(max-width:380px){
+  .scene:first-child .mascot.small{width:42px}
+  .scene:first-child .chat-bubble{font-size:1.02rem;margin-bottom:6px!important;padding:4px 14px 6px}
+  .scene:first-child .hand-eyebrow{font-size:1.05rem;margin-bottom:2px}
+  .scene:first-child h2{font-size:1.62rem}
+  .scene:first-child .lede{font-size:.88rem;line-height:1.45;margin-top:6px!important}
+  .envelope-wrap{margin-top:12px}
+  .envelope{width:min(74vw,420px)}
+  .tap-hint{margin-top:12px;font-size:.74rem}
+  .cake-name{font-size:1.28rem}
+  .big-name{font-size:clamp(2.4rem,13vw,5.6rem)}
+}
+@media(max-height:700px) and (max-width:640px){
+  .scene{padding-top:12px}
+  .mascot.small{width:60px}
+}
 </style>
 </head>
 <body>
@@ -950,7 +1019,7 @@ h1,h2{font-family:var(--serif);letter-spacing:.01em}
       <p class="dear">My dearest <span data-her>Sadia</span>,</p>
       <div id="letterBody"></div>
       <p class="signoff">Forever yours,<b>— <span data-from>Jawad</span></b></p>
-      <p class="ps">P.S. Yes, I built a whole website just to say what I should probably say out loud more often. You're the best part of my every day, Junior. That's it. That's the whole secret.</p>
+      <p class="ps">P.S. Yes, I built a whole website just to say what I should probably say out loud more often. You're the best part of my every day, <span data-nick>Junior</span>. That's it. That's the whole secret.</p>
     </article>
   </section>
 
@@ -959,7 +1028,7 @@ h1,h2{font-family:var(--serif);letter-spacing:.01em}
     <svg class="mascot" id="finaleMascot" aria-hidden="true"><use href="#mascotCat"></use></svg>
     <p class="eyebrow hand-eyebrow" style="margin-top:14px">and that's your party, meri jaan</p>
     <h2 style="font-size:clamp(2.4rem,9vw,4.6rem)">Happy Birthday,<br><em>my <span data-nick>Junior</span></em></h2>
-    <p class="lede">I hope this year is gentle with you and gives you back even a little of the light you bring into my life. I love you, Sadia — today, tomorrow, and on every birthday after this one. I'll be right here for all of them.</p>
+    <p class="lede">I hope this year is gentle with you and gives you back even a little of the light you bring into my life. I love you, <span data-her>Sadia</span> — today, tomorrow, and on every birthday after this one. I'll be right here for all of them.</p>
     <div class="finale-btns">
       <button class="cta rose" id="replayBtn" type="button">↺ Again, from the top</button>
       <button class="cta" id="finaleCustomizeBtn" type="button">✎ Make it hers</button>
@@ -1073,6 +1142,12 @@ function toast(msg){
   var t=$("#toast"); t.textContent=msg; t.classList.add("show");
   clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show")},3400);
 }
+function revealEl(el,block){
+  if(!el)return;
+  setTimeout(function(){
+    try{el.scrollIntoView({behavior:reduced?"auto":"smooth",block:block||"center"})}catch(e){}
+  },90);
+}
 function excite(sel){
   var m=$(sel); if(!m)return;
   m.classList.remove("excited"); void m.getBoundingClientRect(); m.classList.add("excited");
@@ -1082,6 +1157,7 @@ function applyNames(){
   $$("[data-nick]").forEach(function(el){el.textContent=state.nick});
   $$("[data-from]").forEach(function(el){el.textContent=state.from});
   $("#loadBubble").textContent="psst… "+state.nick+", it's finally your day ♥";
+  if(!opened)$("#holdHint").textContent="Press & hold the seal… go on, meri "+state.nick+" ♥";
   document.title="Happy Birthday, "+state.her;
 }
 
@@ -1243,7 +1319,7 @@ function setFireworks(on){
 })();
 
 /* ---------------- music (synthesized Happy Birthday) ---------------- */
-var audioCtx=null, musicOn=false, musicTimers=[];
+var audioCtx=null, musicOn=false, musicTimers=[], masterGain=null;
 var NOTES={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
 var MELODY=[["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",1.75],
             ["G4",.75],["G4",.25],["A4",1],["G4",1],["D5",1],["C5",1.75],
@@ -1261,11 +1337,24 @@ function playNote(freq,when,dur){
   gain.gain.linearRampToValueAtTime(0.14,t+0.03);
   gain.gain.exponentialRampToValueAtTime(0.0001,t+dur);
   o1.connect(filter); o2.connect(g2); g2.connect(filter);
-  filter.connect(gain); gain.connect(audioCtx.destination);
+  filter.connect(gain); gain.connect(masterGain||audioCtx.destination);
   o1.start(t); o2.start(t); o1.stop(t+dur+0.05); o2.stop(t+dur+0.05);
+}
+function ensureAudio(){
+  if(!audioCtx){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return false;
+    audioCtx=new AC();
+  }
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  return true;
 }
 function scheduleMelody(){
   if(!musicOn)return;
+  if(!masterGain){
+    masterGain=audioCtx.createGain(); masterGain.gain.value=1;
+    masterGain.connect(audioCtx.destination);
+  }
   var beat=0.52, at=0.05;
   MELODY.forEach(function(n){playNote(NOTES[n[0]],at,n[1]*beat*1.15); at+=n[1]*beat});
   musicTimers.push(setTimeout(scheduleMelody,(at+2.4)*1000));
@@ -1276,16 +1365,17 @@ function setMusic(on){
   $("#musicLabel").textContent=on?"Playing":"Music";
   $("#musicIco").textContent=on?"❚❚":"♪";
   if(on){
-    if(!audioCtx){
-      var AC=window.AudioContext||window.webkitAudioContext;
-      if(!AC){toast("Music isn't supported on this device — the party goes on ♥");musicOn=false;return}
-      audioCtx=new AC();
+    if(!ensureAudio()){
+      toast("Music isn't supported on this device — the party goes on ♥");
+      musicOn=false;
+      $("#musicBtn").setAttribute("aria-pressed","false");
+      $("#musicLabel").textContent="Music"; $("#musicIco").textContent="♪";
+      return;
     }
-    if(audioCtx.state==="suspended")audioCtx.resume();
     scheduleMelody();
   }else{
     musicTimers.forEach(clearTimeout); musicTimers=[];
-    if(audioCtx)audioCtx.suspend();
+    if(masterGain){try{masterGain.disconnect()}catch(e){} masterGain=null;}
   }
 }
 $("#musicBtn").addEventListener("click",function(){setMusic(!musicOn)});
@@ -1377,6 +1467,7 @@ function openEnvelope(){
   }
   function begin(e){
     if(opened)return;
+    ensureAudio();
     holding=true; startAt=performance.now();
     env.classList.add("holding");
     $("#holdHint").textContent="Keep holding… it's cracking, I promise…";
@@ -1404,8 +1495,8 @@ function buildLights(){
   var wrap=$("#lights"), W2=wrap.clientWidth||340, count=Math.max(11,Math.min(19,Math.floor(W2/46)));
   var svg='<svg viewBox="0 0 '+W2+' 118" preserveAspectRatio="none" aria-hidden="true">';
   [0,1].forEach(function(row){
-    var y0=row*44+4, sag=42-row*8, d="M -10 "+y0;
-    for(var x=0;x<=W2+10;x+=14){
+    var y0=row*44+4, sag=42-row*8, d="M 0 "+y0;
+    for(var x=0;x<=W2;x+=14){
       var t=x/W2, y=y0+Math.sin(t*Math.PI*2+row*1.2)*10+Math.sin(t*Math.PI)*sag*0.55;
       d+=" L "+x+" "+y.toFixed(1);
     }
@@ -1420,7 +1511,7 @@ function buildLights(){
       var b=document.createElement("span");
       b.className="bulb"+((i+row)%3===1?" rose-b":"");
       b.style.left=x+"px"; b.style.top=(y+6)+"px";
-      b.style.transitionDelay=((row*count+i)*70)+"ms";
+      b.style.transitionDelay=(wrap.classList.contains("lit")?0:(row*count+i)*70)+"ms";
       wrap.appendChild(b);
     }
   }
@@ -1429,8 +1520,10 @@ function buildLights(){
 function lightUp(){
   if(!lightsBuilt)buildLights();
   var wrap=$("#lights");
-  if(!lightsLit){
+  if(!wrap.classList.contains("lit")){
     requestAnimationFrame(function(){requestAnimationFrame(function(){wrap.classList.add("lit")})});
+  }
+  if(!lightsLit){
     lightsLit=true;
     setTimeout(function(){
       confettiBurst(W*0.28,H*0.32); confettiBurst(W*0.72,H*0.3);
@@ -1438,13 +1531,21 @@ function lightUp(){
     },reduced?50:650);
   }
 }
-window.addEventListener("resize",function(){if(lightsBuilt&&current!==1){lightsBuilt=false}});
+var lightsResizeTimer=null;
+window.addEventListener("resize",function(){
+  clearTimeout(lightsResizeTimer);
+  lightsResizeTimer=setTimeout(function(){
+    if(current===1&&lightsBuilt)buildLights();
+    else if(current!==1)lightsBuilt=false;
+  },180);
+});
 
 /* ---------------- scene 3 : balloons (glossy latex, rose/gold/cream) ---------------- */
 var BALLOON_COLORS=LATEX;
 var popped=0;
 function buildBalloons(){
-  var wrap=$("#balloons"); wrap.innerHTML=""; popped=0;
+  var wrap=$("#balloons"); wrap.innerHTML="";
+  var keepPopped=Math.min(popped||0,state.wishes.length); popped=0;
   $("#balloonNote").textContent="Go on, pop the first one…";
   state.wishes.forEach(function(wish,i){
     var slot=document.createElement("div"); slot.className="balloon-slot";
@@ -1478,6 +1579,14 @@ function buildBalloons(){
     slot.appendChild(str); slot.appendChild(card);
     wrap.appendChild(slot);
   });
+  if(keepPopped){
+    $$(".balloon-slot",wrap).forEach(function(slot,i){
+      if(i<keepPopped)slot.classList.add("popped");
+    });
+    popped=keepPopped;
+    if(popped>=state.wishes.length)
+      $("#balloonNote").textContent="All five ♥ They're yours now, every one. Tap Next — your cake is waiting.";
+  }
 }
 
 /* ---------------- scene 4 : candles + swipe to cut ---------------- */
@@ -1497,10 +1606,11 @@ function buildCandles(){
       var c=document.createElement("button");
       c.className="candle"; c.type="button";
       c.setAttribute("aria-label","Blow out candle "+(i+1));
+      c.setAttribute("aria-pressed","false");
       c.innerHTML='<span class="smoke" aria-hidden="true"></span><span class="flame" aria-hidden="true"></span><span class="wick" aria-hidden="true"></span><span class="stick" aria-hidden="true"></span>';
       c.addEventListener("click",function(){
         if(c.classList.contains("out"))return;
-        c.classList.add("out"); candlesOut++;
+        c.classList.add("out"); c.setAttribute("aria-pressed","true"); candlesOut++;
         var note=$("#candleNote"), left=CANDLES-candlesOut;
         $("#cakeGlow").style.opacity=String(1-candlesOut/CANDLES*0.85);
         if(left>0)note.textContent=left===1?"One left… make this one count ♥":left+" still burning. Take your time, birthday girl…";
@@ -1509,6 +1619,7 @@ function buildCandles(){
           note.textContent="";
           $("#cakeStage").classList.add("ready");
           $("#wishSealed").classList.add("show");
+          revealEl($("#wishSealed"));
           confettiBurst(W*0.3,H*0.36); confettiBurst(W*0.7,H*0.36);
           spawn(W/2,H*0.3,{count:64,speed:6,types:["heart","circle"],gravity:0.06,life:160});
           petalRain();
@@ -1526,6 +1637,7 @@ function cutCake(){
   stage.classList.remove("ready","cutting"); stage.classList.add("cut");
   $("#wishSealed").classList.remove("show");
   $("#cutMsg").classList.add("show");
+  revealEl($("#cutMsg"));
   excite("#cakeMascot");
   if(navigator.vibrate)navigator.vibrate([40,60,90]);
   var r=stage.getBoundingClientRect();
@@ -1617,7 +1729,9 @@ function showReason(){
   $("#reasonText").textContent=state.reasons[reasonIdx]||"";
   $("#reasonCount").textContent=(reasonIdx+1)+" of "+state.reasons.length;
 }
+var suppressReasonClick=false;
 $("#reasonCard").addEventListener("click",function(){
+  if(suppressReasonClick)return;
   var card=this, was=card.classList.contains("flipped");
   card.classList.toggle("flipped");
   if(!was){
@@ -1634,6 +1748,8 @@ $("#reasonPrev").addEventListener("click",function(){reasonIdx=(reasonIdx-1+stat
     if(startX==null)return;
     var dx=e.changedTouches[0].clientX-startX; startX=null;
     if(Math.abs(dx)>56){
+      suppressReasonClick=true;
+      setTimeout(function(){suppressReasonClick=false},400);
       reasonIdx=dx<0?(reasonIdx+1)%state.reasons.length:(reasonIdx-1+state.reasons.length)%state.reasons.length;
       showReason();
     }
@@ -1660,7 +1776,7 @@ $("#gift").addEventListener("click",function(){
     $("#giftNote").textContent="";
     var r=g.getBoundingClientRect();
     spawn(r.left+r.width/2,r.top+r.height*0.32,{count:90,speed:8,types:["heart","rect","circle"],gravity:0.1,life:140});
-    setTimeout(function(){$("#coupon").classList.add("show")},reduced?60:620);
+    setTimeout(function(){$("#coupon").classList.add("show");revealEl($("#coupon"))},reduced?60:620);
   }
 });
 
@@ -1690,6 +1806,7 @@ $("#letterEnv").addEventListener("click",function(){
   setTimeout(function(){
     env.style.display="none"; $("#letterHint").style.display="none"; $("#letterHeading").style.display="none";
     $("#letter").classList.add("show");
+    revealEl($("#letter"),"start");
     $$("#letterBody p").forEach(function(p,i){
       setTimeout(function(){p.classList.add("in")},reduced?0:350+i*850);
     });
@@ -1700,9 +1817,9 @@ $("#letterEnv").addEventListener("click",function(){
 $("#replayBtn").addEventListener("click",function(){
   opened=false; $("#envelope").classList.remove("opening","holding");
   $("#sealRing").style.strokeDashoffset="276";
-  $("#holdHint").textContent="Press & hold the seal… go on, meri Junior ♥";
+  $("#holdHint").textContent="Press & hold the seal… go on, meri "+state.nick+" ♥";
   lightsLit=false; $("#lights").classList.remove("lit");
-  buildBalloons(); buildCandles(); reasonIdx=0; showReason();
+  popped=0; buildBalloons(); buildCandles(); reasonIdx=0; showReason();
   photosDeveloped=false; buildPolaroids();
   resetGift(); resetLetter();
   goTo(0);
@@ -1764,8 +1881,15 @@ function updateSuffix(){
   $("#suffixBox").textContent="?name="+encodeURIComponent(name)+"&nick="+encodeURIComponent(nick)+"&from="+encodeURIComponent(from);
 }
 ["fName","fNick","fFrom"].forEach(function(id){document.getElementById(id).addEventListener("input",updateSuffix)});
-function openCustomize(){fillCustomize();modal.classList.add("show");$("#fName").focus()}
-function closeCustomize(){modal.classList.remove("show")}
+function openCustomize(){
+  fillCustomize(); modal.classList.add("show");
+  document.body.classList.add("modal-open");
+  if(window.innerWidth>640)$("#fName").focus();
+}
+function closeCustomize(){
+  modal.classList.remove("show");
+  document.body.classList.remove("modal-open");
+}
 $("#customizeBtn").addEventListener("click",openCustomize);
 $("#finaleCustomizeBtn").addEventListener("click",openCustomize);
 $("#cancelCustomize").addEventListener("click",closeCustomize);
