@@ -897,6 +897,34 @@ body.tab-hidden *,body.tab-hidden *::before,body.tab-hidden *::after{animation-p
   .float-balloons i:nth-child(n+7){display:none}
   .stars i:nth-child(2n){display:none}
 }
+/* ===== FINAL SCENE: the question ===== */
+.proposal-lede{font-family:var(--hand);font-size:clamp(1.55rem,5.6vw,2rem);font-weight:600;line-height:1.4;color:var(--blush);max-width:580px;margin:6px auto 22px}
+.proposal h2{font-size:clamp(2.5rem,9.5vw,4.4rem)}
+.proposal-stage{position:relative;width:min(94vw,540px);height:196px;margin-top:10px}
+.yes-btn{position:absolute;left:4%;top:50%;margin-top:0;z-index:2;width:auto;max-width:none;font-size:1.28rem;padding:18px 44px;
+  transform:translateY(-50%) scale(var(--yes-scale,1));transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.yes-btn:hover{transform:translateY(-50%) scale(calc(var(--yes-scale,1) * 1.04))}
+.yes-btn:active{transform:translateY(-50%) scale(calc(var(--yes-scale,1) * .97))}
+.no-btn{position:absolute;right:4%;top:50%;z-index:3;border:1px solid var(--line);border-radius:999px;
+  background:rgba(44,11,22,.72);color:var(--blush);padding:14px 30px;font-size:1rem;font-weight:600;white-space:nowrap;
+  transform:translate(var(--no-x,0px),calc(-50% + var(--no-y,0px))) scale(var(--no-scale,1));
+  transition:transform .32s cubic-bezier(.2,1.2,.4,1)}
+.proposal-yes{display:none;max-width:580px}
+.proposal-yes.show{display:block;animation:popIn .65s cubic-bezier(.2,1.4,.4,1) both}
+.proposal-yes h3{font-family:var(--hand);font-size:clamp(2.4rem,8.5vw,3.4rem);font-weight:700;color:var(--gold-soft);margin:8px 0 4px;line-height:1.15}
+.proposal-yes .finale-btns{margin-top:28px}
+@media(max-width:640px){
+  .proposal{padding-top:6px}
+  .proposal .mascot{width:70px}
+  .proposal .hand-eyebrow{margin-top:6px!important;margin-bottom:2px}
+  .proposal-lede{font-size:1.32rem;margin:2px auto 12px}
+  .proposal h2{font-size:2.35rem}
+  .proposal .lede{font-size:.95rem;margin-top:10px}
+  .proposal-stage{height:130px;margin-top:0}
+  .yes-btn{left:14px;transform-origin:left center;width:auto;max-width:none;padding:16px 34px;font-size:1.15rem}
+  .no-btn{right:0;padding:13px 24px}
+  .proposal .progress-note{margin-top:2px}
+}
 /* low-end devices (JS adds .low-end): cut ambient work further */
 .low-end .grain{display:none}
 .low-end .float-balloons i:nth-child(n+5){display:none}
@@ -976,7 +1004,7 @@ body.tab-hidden *,body.tab-hidden *::before,body.tab-hidden *::after{animation-p
     <div class="lights" id="lights" aria-hidden="true"></div>
     <h1 class="big-name"><span class="hb">Happy Birthday</span><em data-her>Sadia</em></h1>
     <div class="glow-line" aria-hidden="true"></div>
-    <p class="lede">There she is. My <span data-nick>Junior</span>. I couldn't fit a real party in your phone, so I built you a tiny one instead — balloons, a cake with your name on it, our moments, and a letter I actually sat and wrote. Come on, birthday girl.</p>
+    <p class="lede">There she is. My <span data-nick>Junior</span>. I couldn't fit a real party in your phone, so I built you a tiny one instead — balloons, a cake with your name on it, a few dream frames, and a letter I actually sat and wrote. Come on, birthday girl.</p>
     <button class="cta" type="button" data-next>Okay, show me everything →</button>
   </section>
 
@@ -1026,10 +1054,10 @@ body.tab-hidden *,body.tab-hidden *::before,body.tab-hidden *::after{animation-p
   </section>
 
   <!-- 5 · Sweet Moments -->
-  <section class="scene" data-scene aria-label="Sweet moments photo gallery">
-    <p class="eyebrow hand-eyebrow">look at us</p>
+  <section class="scene" data-scene aria-label="Sweet moments we have not lived yet">
+    <p class="eyebrow hand-eyebrow">abhi sirf khayalon mein</p>
     <h2>Sweet <em>Moments</em></h2>
-    <p class="lede">Four little frames I keep coming back to. Tap one and hold it a second longer.</p>
+    <p class="lede">Hum abhi mile nahi — to ye chaar frames woh lamhe hain jo main khayalon mein jeeta hoon. Ek din asal mein bhi, inshaAllah. Tap one and hold it a second longer.</p>
     <div class="polaroids" id="polaroids"></div>
     <p class="progress-note">They develop slowly, like the real ones. Tap to hurry them ♥</p>
   </section>
@@ -1073,9 +1101,9 @@ body.tab-hidden *,body.tab-hidden *::before,body.tab-hidden *::after{animation-p
     <p class="progress-note" id="giftNote" aria-live="polite">Tap it three times. Trust me.</p>
     <div class="coupon" id="coupon">
       <div class="tag">Birthday promise · redeem anytime</div>
-      <h3 id="couponTitle">One perfect date, your choice</h3>
-      <p id="couponText">Dinner, dessert, and my full attention — wherever you want, whenever you say. No expiry date, no excuses.</p>
-      <div class="sign">Promised by <span data-from>Jawad</span> ♥</div>
+      <h3 id="couponTitle">Pehli mulaqat — jab tum kaho</h3>
+      <p id="couponText">Coffee, dessert, aur main — phone side par, poori tawajjo tum par. Jahan tum kaho, jab tum kaho. No expiry, no excuses — wada raha.</p>
+      <div class="sign">Wada raha — sirf <span data-from>tumhara</span> ♥</div>
       <div class="dash">Valid forever · One beautiful girl only</div>
     </div>
   </section>
@@ -1093,7 +1121,7 @@ body.tab-hidden *,body.tab-hidden *::before,body.tab-hidden *::after{animation-p
     <article class="letter" id="letter" aria-label="Birthday letter">
       <p class="dear">My dearest <span data-her>Sadia</span>,</p>
       <div id="letterBody"></div>
-      <p class="signoff">Forever yours,<b>— <span data-from>Jawad</span></b></p>
+      <p class="signoff">Hamesha ke liye,<b>— sirf <span data-from>tumhara</span> ♥</b></p>
       <p class="ps">P.S. Yes, I built a whole website just to say what I should probably say out loud more often. You're the best part of my every day, <span data-nick>Junior</span>. That's it. That's the whole secret.</p>
     </article>
   </section>
@@ -1105,10 +1133,37 @@ body.tab-hidden *,body.tab-hidden *::before,body.tab-hidden *::after{animation-p
     <h2 style="font-size:clamp(2.4rem,9vw,4.6rem)">Happy Birthday,<br><em>my <span data-nick>Junior</span></em></h2>
     <p class="lede">I hope this year is gentle with you and gives you back even a little of the light you bring into my life. I love you, <span data-her>Sadia</span> — today, tomorrow, and on every birthday after this one. I'll be right here for all of them.</p>
     <div class="finale-btns">
-      <button class="cta rose" id="replayBtn" type="button">↺ Again, from the top</button>
+      <button class="cta rose" type="button" data-next>Ek akhri baat hai… ♥</button>
+      <button class="cta" id="replayBtn" type="button">↺ Again, from the top</button>
       <button class="cta" id="finaleCustomizeBtn" type="button">✎ Make it hers</button>
     </div>
-    <p class="progress-note">All my love, always — <span data-from>Jawad</span> ♥</p>
+    <p class="progress-note">All my love, always — sirf <span data-from>tumhara</span> ♥</p>
+  </section>
+
+  <!-- 10 · The question -->
+  <section class="scene proposal" data-scene aria-label="One last question">
+    <svg class="mascot" id="proposalMascot" aria-hidden="true"><use href="#mascotCat"></use></svg>
+    <p class="eyebrow hand-eyebrow" style="margin-top:12px">aur ab… dil ki baat</p>
+    <p class="proposal-lede"><span data-nick>Junior</span>… hum kabhi mile nahi. Sirf baaton mein, sirf khayalon mein. Aur meri ek chhoti si wish hai, jo main kab se dil mein rakhe hoon.</p>
+    <div id="proposalAsk">
+      <h2 id="proposalQ">Will you go on<br>a <em>date</em> with me?</h2>
+      <p class="lede" id="proposalText">Gujranwala ke kisi mall mein ek coffee — pehli mulaqat, meri taraf se. Din aur mall, dono tum chuno. Main bas wahan honga… thoda nervous, bohot khush.</p>
+      <div class="proposal-stage" id="proposalStage">
+        <button class="cta rose yes-btn" id="yesBtn" type="button">Yes 💖</button>
+        <button class="no-btn" id="noBtn" type="button">No</button>
+      </div>
+      <p class="progress-note" id="proposalNote" aria-live="polite">Soch kar jawab dena… par dil se ♥</p>
+    </div>
+    <div class="proposal-yes" id="proposalYes">
+      <div class="finale-heart" aria-hidden="true">♥</div>
+      <h3>Yay! Tay raha phir ♥</h3>
+      <p class="lede">Gujranwala, ek mall, do coffee — aur pehli mulaqat. Happy birthday, meri <span data-nick>Junior</span>. Ye saal hum asal mein milenge, inshaAllah.</p>
+      <div class="finale-btns">
+        <button class="cta rose" id="replayBtn2" type="button">↺ Again, from the top</button>
+        <button class="cta" id="proposalCustomizeBtn" type="button">✎ Make it hers</button>
+      </div>
+      <p class="progress-note">All my love, always — sirf <span data-from>tumhara</span> ♥</p>
+    </div>
   </section>
 
 </main>
@@ -1128,7 +1183,7 @@ body.tab-hidden *,body.tab-hidden *::before,body.tab-hidden *::after{animation-p
       <div class="field"><label for="fName">Her name</label><input id="fName" type="text" maxlength="40" autocomplete="off"><div class="help">Big reveal &amp; letter.</div></div>
       <div class="field"><label for="fNick">Her nickname</label><input id="fNick" type="text" maxlength="40" autocomplete="off"><div class="help">Envelope, cake &amp; intimate headlines.</div></div>
     </div>
-    <div class="field"><label for="fFrom">Your name</label><input id="fFrom" type="text" maxlength="40" autocomplete="off"></div>
+    <div class="field"><label for="fFrom">Your signature</label><input id="fFrom" type="text" maxlength="40" autocomplete="off"><div class="help">Signs the letter and the promise as “sirf …”. “tumhara” keeps it nameless and sweet.</div></div>
     <div class="field">
       <label>Sweet Moments photos (4)</label>
       <div class="upload-row" id="fPhotos"></div>
@@ -1148,8 +1203,10 @@ body.tab-hidden *,body.tab-hidden *::before,body.tab-hidden *::after{animation-p
     <div class="field">
       <label for="fLetter">The letter</label>
       <textarea id="fLetter" rows="9"></textarea>
-      <div class="help">Leave a blank line between paragraphs. It opens with “My dearest …,” and signs off with your name automatically.</div>
+      <div class="help">Leave a blank line between paragraphs. It opens with “My dearest …,” and signs off with your signature automatically.</div>
     </div>
+    <div class="field"><label for="fProposalQ">The final question</label><input id="fProposalQ" type="text" maxlength="90"></div>
+    <div class="field"><label for="fProposalText">Date invitation details</label><textarea id="fProposalText" rows="3"></textarea></div>
     <div class="field">
       <label>Personalized link ending</label>
       <div class="suffix-box" id="suffixBox"></div>
@@ -1185,38 +1242,40 @@ var params = new URLSearchParams(window.location.search);
 var state = {
   her: (params.get("name") || "Sadia").slice(0,40),
   nick: (params.get("nick") || params.get("nickname") || "Junior").slice(0,40),
-  from: (params.get("from") || "Jawad").slice(0,40),
+  from: (params.get("from") || "tumhara").slice(0,40),
   captions: [
-    "the day you properly stole my heart ♥",
-    "that laugh. my favourite sound, honestly",
-    "us, being completely us",
-    "forever looks good on you, Junior"
+    "ek din, pehli mulaqat ♥",
+    "tumhari hansi — jo abhi sirf suni hai",
+    "khayalon mein hum, bilkul hum",
+    "ek din ye frame asal hoga, Junior"
   ],
   photoNotes: [
-    "I think about this one more than I admit. It just lives in my head now.",
-    "If I could keep one sound forever, it would be you laughing like this.",
-    "No occasion, nothing fancy — just my favourite person being herself. My favourite kind of day.",
-    "Another year of you. Still my best decision, every single time. Happy birthday, Junior."
+    "Ye lamha abhi hua nahi — par main isse itni baar soch chuka hoon ke yaad jaisa lagta hai.",
+    "Tumhari hansi maine abhi sirf phone par suni hai. Saamne sunna meri chhoti si wish hai.",
+    "Abhi hum sirf baaton mein mile hain. Ek din, kisi mall mein, do coffee — aur ye frame asal ho jayega.",
+    "Another year of you, aur meri wohi ek wish — pehli mulaqat. Happy birthday, Junior."
   ],
   wishes: [
     "A year that's as kind to you as you are to literally everyone else.",
     "Those dreams you only whisper about? This is the year they start answering.",
     "More of that laugh — on random Tuesdays, not just birthdays.",
-    "Adventures with your favourite person. (Me. I checked twice.)",
+    "Pehli mulaqat — Gujranwala, ek mall, do coffee. Bas ye wali wish meri hai.",
     "Us. Closer, sillier, and somehow even more in love than last year."
   ],
   reasons: [
-    "Your smile. It changes a whole room — imagine what it does to me.",
-    "You laugh at your own jokes before you even finish them. Every time. I love it.",
-    "You make the most ordinary day feel like the good part of the movie.",
+    "Your smile — even through a screen it changes my whole day. Imagine saamne se…",
+    "On our calls, you laugh at your own jokes before you even finish them. Every time. I love it.",
+    "Ek message, ek voice note — aur mera sabse aam din bhi khaas ho jata hai.",
     "Your heart is the kindest one I know. And somehow, it picked me."
   ],
-  couponTitle: "One proper date — your pick, my treat",
-  couponText: "Dinner, dessert, and me with my phone away and my full attention on you. Wherever you want, whenever you say. No expiry, no excuses — I mean it.",
+  couponTitle: "Pehli mulaqat — jab tum kaho",
+  couponText: "Coffee, dessert, aur main — phone side par, poori tawajjo tum par. Jahan tum kaho, jab tum kaho. No expiry, no excuses — wada raha.",
+  proposalQ: "Will you go on a date with me?",
+  proposalText: "Gujranwala ke kisi mall mein ek coffee — pehli mulaqat, meri taraf se. Din aur mall, dono tum chuno. Main bas wahan honga… thoda nervous, bohot khush.",
   letter: [
-    "Happy birthday, meri Junior. I sat here thinking how to start this and honestly? There's no fancy way to say it. You walked into my ordinary life and quietly became my favourite part of it. The 26th of December is my favourite day of the year now, because it's the day the world got you — and eventually, lucky me, so did I.",
-    "I don't say this enough, so I'm writing it where you can keep it: thank you. For laughing with me on my worst days like nothing was wrong. For believing in me before there was any proof it would work out. For a hundred small kindnesses you think I don't notice. Sadia, I notice every single one. I keep them all.",
-    "So here's my promise for your year: whatever you wished for just now, over those candles — I'm going to spend this year right beside you helping it come true, cheering the loudest like I always do. Happy birthday, my love. Bas tum, aur har saal yehi din, mere saath."
+    "Happy birthday, meri Junior. Hum kabhi mile nahi — na saamne baithe, na kabhi haath milaya — phir bhi tum meri roz ki zindagi ka sabse khoobsurat hissa ban gayi ho. Sirf baaton mein, sirf khayalon mein, aur phir bhi itni apni. The 26th of December is my favourite day of the year now, because it's the day the world got you.",
+    "I don't say this enough, so I'm writing it where you can keep it: thank you. For laughing with me on my worst days, phone ke us paar se, like nothing was wrong. For believing in me before there was any proof it would work out. For a hundred small kindnesses you think I don't notice. Sadia, I notice every single one. I keep them all.",
+    "So here's my promise for your year: whatever you wished for just now, over those candles — main har qadam par tumhare saath honga. Abhi baaton mein, aur ek din, inshaAllah, saamne bhi. Happy birthday, my love. Bas tum, aur har saal yehi din, mere saath."
   ].join("\n\n")
 };
 
@@ -1507,7 +1566,7 @@ $("#musicBtn").addEventListener("click",function(){setMusic(!musicOn)});
 
 /* ---------------- scenes ---------------- */
 var scenes=$$("[data-scene]"), current=0;
-var HINTS=["Hold the seal, Junior","There she is ♥","Pop all five, no skipping","Blow them out, then swipe","Look at us","Tap a card, go on","Three taps. Trust me","Read it slowly, please","Happy birthday, meri Junior"];
+var HINTS=["Hold the seal, Junior","There she is ♥","Pop all five, no skipping","Blow them out, then swipe","Abhi sirf khayalon mein","Tap a card, go on","Three taps. Trust me","Read it slowly, please","Happy birthday, meri Junior","Dil se pooch raha hoon ♥"];
 var dotsWrap=$("#dots");
 scenes.forEach(function(_,i){
   var d=document.createElement("button");
@@ -1529,10 +1588,14 @@ function goTo(i){
   next.disabled=current===scenes.length-1;
   next.textContent=current===0?"Open it →":(current===scenes.length-1?"The end ♥":"Next →");
   $("#navHint").textContent=HINTS[current];
-  setFireworks(current===scenes.length-1);
+  setFireworks(current===scenes.length-2);
   if(current===1)lightUp();
   if(current===4)developPhotos();
-  if(current===scenes.length-1)excite("#finaleMascot");
+  if(current===scenes.length-2)excite("#finaleMascot");
+  if(current===scenes.length-1&&!proposalDone){
+    excite("#proposalMascot");
+    spawn(W/2,H*0.3,{count:16,speed:3.4,size:5.5,types:["heart"],gravity:0.035,life:120});
+  }
   window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
 }
 $("#backBtn").addEventListener("click",function(){goTo(current-1)});
@@ -1945,18 +2008,69 @@ $("#letterEnv").addEventListener("click",function(){
   },reduced?60:780);
 });
 
+/* ---------------- final scene : the question ---------------- */
+var proposalDone=false, noAttempts=0;
+var NO_TEXTS=["No","pakka?","soch lo…","dil tod dogi?","ek baar phir socho","ye button kaam hi nahi karta","Yes dabao na ♥"];
+function resetProposal(){
+  proposalDone=false; noAttempts=0;
+  var no=$("#noBtn"), yes=$("#yesBtn");
+  no.textContent=NO_TEXTS[0];
+  no.style.setProperty("--no-x","0px"); no.style.setProperty("--no-y","0px"); no.style.setProperty("--no-scale","1");
+  yes.style.setProperty("--yes-scale","1");
+  $("#proposalAsk").style.display="";
+  $("#proposalYes").classList.remove("show");
+  $("#proposalNote").textContent="Soch kar jawab dena… par dil se ♥";
+}
+function dodgeNo(){
+  if(proposalDone)return;
+  noAttempts++;
+  var no=$("#noBtn"), yes=$("#yesBtn"), stage=$("#proposalStage");
+  no.textContent=NO_TEXTS[Math.min(noAttempts,NO_TEXTS.length-1)];
+  var maxX=Math.max(60,stage.clientWidth-no.offsetWidth-24);
+  var x=-(24+Math.random()*(maxX-24));
+  var y=(Math.random()*2-1)*(stage.clientHeight/2-42);
+  no.style.setProperty("--no-x",x.toFixed(0)+"px");
+  no.style.setProperty("--no-y",y.toFixed(0)+"px");
+  no.style.setProperty("--no-scale",Math.max(0.62,1-noAttempts*0.07).toFixed(2));
+  yes.style.setProperty("--yes-scale",Math.min(1.38,1+noAttempts*0.07).toFixed(2));
+  $("#proposalNote").textContent=noAttempts<3
+    ?"Arre, button bhaag raha hai… koi ishara hai shayad ♥"
+    :"Dekha? Qismat bhi Yes keh rahi hai, "+state.nick+" ♥";
+  if(navigator.vibrate)navigator.vibrate(25);
+}
+(function(){
+  var no=$("#noBtn");
+  no.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")dodgeNo()});
+  no.addEventListener("pointerdown",function(e){e.preventDefault();dodgeNo()});
+  no.addEventListener("click",function(e){e.preventDefault();dodgeNo()});
+  $("#yesBtn").addEventListener("click",function(){
+    if(proposalDone)return;
+    proposalDone=true;
+    $("#proposalAsk").style.display="none";
+    $("#proposalYes").classList.add("show");
+    excite("#proposalMascot");
+    if(navigator.vibrate)navigator.vibrate([40,60,90]);
+    var r=$("#proposalYes").getBoundingClientRect();
+    spawn(r.left+r.width/2,Math.max(90,r.top+40),{count:30,speed:4.4,size:6,types:["heart","circle"],gravity:0.05,life:125});
+    petalRain();
+    revealEl($("#proposalYes"));
+  });
+})();
+
 /* ---------------- finale / replay ---------------- */
-$("#replayBtn").addEventListener("click",function(){
+function doReplay(){
   opened=false; $("#envelope").classList.remove("opening","holding");
   $("#sealRing").style.strokeDashoffset="276";
   $("#holdHint").textContent="Press & hold the seal… go on, meri "+state.nick+" ♥";
   lightsLit=false; $("#lights").classList.remove("lit");
   popped=0; buildBalloons(); buildCandles(); reasonIdx=0; showReason();
   photosDeveloped=false; buildPolaroids();
-  resetGift(); resetLetter();
+  resetGift(); resetLetter(); resetProposal();
   goTo(0);
   toast("Again? Fine. Anything for "+state.nick+" ♥");
-});
+}
+$("#replayBtn").addEventListener("click",doReplay);
+$("#replayBtn2").addEventListener("click",doReplay);
 
 /* ---------------- customize ---------------- */
 var modal=$("#modalBack");
@@ -2005,11 +2119,13 @@ function fillCustomize(){
   $("#fReasons").value=state.reasons.join("\n");
   $("#fCouponTitle").value=state.couponTitle;
   $("#fCouponText").value=state.couponText;
+  $("#fProposalQ").value=state.proposalQ;
+  $("#fProposalText").value=state.proposalText;
   $("#fLetter").value=state.letter;
   updateSuffix();
 }
 function updateSuffix(){
-  var name=$("#fName").value.trim()||"Sadia", nick=$("#fNick").value.trim()||"Junior", from=$("#fFrom").value.trim()||"Jawad";
+  var name=$("#fName").value.trim()||"Sadia", nick=$("#fNick").value.trim()||"Junior", from=$("#fFrom").value.trim()||"tumhara";
   $("#suffixBox").textContent="?name="+encodeURIComponent(name)+"&nick="+encodeURIComponent(nick)+"&from="+encodeURIComponent(from);
 }
 ["fName","fNick","fFrom"].forEach(function(id){document.getElementById(id).addEventListener("input",updateSuffix)});
@@ -2024,13 +2140,14 @@ function closeCustomize(){
 }
 $("#customizeBtn").addEventListener("click",openCustomize);
 $("#finaleCustomizeBtn").addEventListener("click",openCustomize);
+$("#proposalCustomizeBtn").addEventListener("click",openCustomize);
 $("#cancelCustomize").addEventListener("click",closeCustomize);
 modal.addEventListener("click",function(e){if(e.target===modal)closeCustomize()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeCustomize()});
 $("#applyCustomize").addEventListener("click",function(){
   state.her=$("#fName").value.trim()||"Sadia";
   state.nick=$("#fNick").value.trim()||"Junior";
-  state.from=$("#fFrom").value.trim()||"Jawad";
+  state.from=$("#fFrom").value.trim()||"tumhara";
   var caps=$$(".caption-input").map(function(i){return i.value.trim()});
   caps.forEach(function(c,i){if(c)state.captions[i]=c});
   var wishes=$$(".wish-input").map(function(i){return i.value.trim()}).filter(Boolean);
@@ -2040,6 +2157,10 @@ $("#applyCustomize").addEventListener("click",function(){
   if(reasons.length)state.reasons=reasons;
   state.couponTitle=$("#fCouponTitle").value.trim()||state.couponTitle;
   state.couponText=$("#fCouponText").value.trim()||state.couponText;
+  state.proposalQ=$("#fProposalQ").value.trim()||state.proposalQ;
+  state.proposalText=$("#fProposalText").value.trim()||state.proposalText;
+  $("#proposalQ").textContent=state.proposalQ;
+  $("#proposalText").textContent=state.proposalText;
   state.letter=$("#fLetter").value.trim()||state.letter;
   applyNames(); buildBalloons(); buildPolaroids();
   if(photosDeveloped)$$(".polaroid").forEach(function(p){p.classList.add("developed")});
