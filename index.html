@@ -987,6 +987,86 @@ body.tab-hidden *,body.tab-hidden *::before,body.tab-hidden *::after{animation-p
   .proposal .lede{font-size:.84rem;line-height:1.4}
   .proposal-stage{height:112px}
 }
+
+/* ===== COUNTDOWN LOCK (until 26 Dec, midnight PKT) ===== */
+.countdown{
+  position:fixed;inset:0;z-index:58;display:none;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:
+    radial-gradient(110% 80% at 50% 34%,rgba(217,164,65,.16),transparent 62%),
+    linear-gradient(180deg,#5E1F30,#571C2C 42%,#3E1220);
+  opacity:1;transition:opacity .7s ease;
+}
+.countdown.show{display:flex}
+.countdown.leaving{opacity:0;pointer-events:none}
+body.countdown-locked{overflow:hidden}
+body.countdown-locked .topbar,body.countdown-locked main,body.countdown-locked .bottomnav{display:none}
+.countdown .mascot{width:76px}
+.countdown .chat-bubble{margin-top:8px;font-size:1.2rem;padding:5px 16px 7px}
+.countdown .hand-eyebrow{margin:14px 0 2px}
+.countdown h2{font-size:clamp(2rem,9vw,3.2rem)}
+.countdown .cd-sub{color:var(--muted);font-size:.98rem;line-height:1.5;margin:8px auto 0;max-width:340px}
+.cd-timer{display:flex;align-items:stretch;justify-content:center;gap:8px;margin-top:20px}
+.cd-cell{
+  min-width:82px;padding:12px 8px 9px;border-radius:18px;
+  background:rgba(44,11,22,.55);border:1px solid rgba(217,164,65,.4);
+  box-shadow:0 16px 36px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,243,226,.14);
+}
+.cd-num{
+  display:block;font-family:var(--serif);font-size:2.9rem;line-height:1;color:var(--cream);
+  font-variant-numeric:tabular-nums;letter-spacing:.02em;
+}
+.cd-num.tick{animation:cdTick .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes cdTick{0%{transform:scale(1.14);color:var(--gold-soft)}100%{transform:scale(1)}}
+.cd-lab{display:block;margin-top:6px;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.cd-colon{align-self:center;font-family:var(--serif);font-size:2.2rem;color:var(--gold);line-height:1}
+.countdown .cd-opens{margin-top:18px;color:var(--blush);font-family:var(--hand);font-size:1.45rem;font-weight:600;line-height:1.3}
+.countdown .cd-wait{margin-top:4px;color:var(--muted-2);font-size:.88rem}
+@media(max-width:380px){
+  .countdown .mascot{width:62px}
+  .cd-cell{min-width:70px;padding:10px 6px 8px;border-radius:15px}
+  .cd-num{font-size:2.45rem}
+  .cd-timer{gap:6px;margin-top:16px}
+  .countdown h2{font-size:1.9rem}
+}
+@media(max-height:640px){
+  .countdown .mascot{width:52px}
+  .countdown .chat-bubble{display:none}
+  .countdown .hand-eyebrow{margin-top:8px}
+  .cd-timer{margin-top:14px}
+  .countdown .cd-opens{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.cd-num.tick{animation:none}.countdown{transition:none}}
+
+/* ===== LESS SPACING: compact mobile (she opens on her phone) ===== */
+@media(max-width:480px){
+  main{padding:0 12px 10px}
+  .scene{padding:10px 0 6px}
+  .eyebrow{margin-bottom:8px}
+  .hand-eyebrow{margin-bottom:6px}
+  .lede{margin-top:9px;line-height:1.55}
+  .cta{margin-top:18px;padding:14px 22px}
+  .progress-note{margin-top:10px}
+  .topbar{padding:8px 12px 0}
+  .ghost-btn{padding:8px 13px;min-height:42px}
+  .dot{height:40px;min-height:40px}
+  .lights{height:96px;margin:-8px auto 2px}
+  .glow-line{margin-top:16px}
+  .balloons{margin-top:16px;gap:10px 4px}
+  .string{height:38px}.string svg{height:38px}
+  .cake-stage{margin-top:2px;padding-top:24px}
+  .polaroids{margin-top:18px;gap:12px}
+  .reason-deck{margin-top:16px}
+  .reason-nav{margin-top:14px}
+  .gift{margin-top:12px}
+  .coupon{margin-top:14px}
+  .letter-env{margin-top:4px}
+  .tap-hint{margin-top:12px}
+  .finale-btns{margin-top:20px;gap:10px}
+  .bottomnav{padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .nav-btn{padding:12px 10px}
+  body{padding-bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
 </style>
 </head>
 <body>
@@ -1024,6 +1104,31 @@ body.tab-hidden *,body.tab-hidden *::before,body.tab-hidden *::after{animation-p
   <div class="load-bar"><div class="load-fill" id="loadFill"></div></div>
   <span class="chat-bubble" id="loadBubble">psst… it's your day, Junior ♥</span>
 </div>
+
+<!-- Countdown lock: shows only before 26 Dec midnight (PKT); after that it never appears -->
+<div class="countdown" id="countdown" role="timer" aria-label="Countdown to midnight, when your surprise opens">
+  <svg class="mascot" id="countdownMascot" aria-hidden="true"><use href="#mascotCat"></use></svg>
+  <span class="chat-bubble">shhh… abhi nahi, <span data-nick>Junior</span> ♥</span>
+  <p class="eyebrow hand-eyebrow">For <span data-nick>Junior</span>…</p>
+  <h2>kuch khaas<br><em>aa raha hai</em></h2>
+  <p class="cd-sub">Tumhare liye kuch banaya hai — bas ghari ko midnight tak pohonchne do.</p>
+  <div class="cd-timer" aria-hidden="true">
+    <div class="cd-cell"><span class="cd-num" id="cdH">00</span><span class="cd-lab">Hours</span></div>
+    <span class="cd-colon">:</span>
+    <div class="cd-cell"><span class="cd-num" id="cdM">00</span><span class="cd-lab">Minutes</span></div>
+    <span class="cd-colon">:</span>
+    <div class="cd-cell"><span class="cd-num" id="cdS">00</span><span class="cd-lab">Seconds</span></div>
+  </div>
+  <p class="cd-opens">26 December · midnight par khulega ♥</p>
+  <p class="cd-wait">Page khula rakho — waqt hote hi khud khul jayega.</p>
+</div>
+<script>
+/* decide before the rest of the page is even parsed: no spoiler flash */
+if(Date.now() < Date.parse("2026-12-26T00:00:00+05:00")){
+  document.getElementById("countdown").classList.add("show");
+  document.body.classList.add("countdown-locked");
+}
+</script>
 
 <div class="topbar">
   <button class="ghost-btn" id="customizeBtn" type="button"><span class="ico" aria-hidden="true">✎</span> Customize</button>
@@ -1620,6 +1725,7 @@ function setMusic(on){
 $("#musicBtn").addEventListener("click",function(){setMusic(!musicOn)});
 
 /* ---------------- scenes ---------------- */
+var countdownLocked=document.body.classList.contains("countdown-locked");
 var scenes=$$("[data-scene]"), current=0;
 var HINTS=["Hold the seal, Junior","There she is ♥","Pop all five, no skipping","Blow them out, then swipe","Abhi sirf khayalon mein","Tap a card, go on","Three taps. Trust me","Read it slowly, please","Happy birthday, meri Junior","Dil se pooch raha hoon ♥"];
 var dotsWrap=$("#dots");
@@ -1631,6 +1737,7 @@ scenes.forEach(function(_,i){
   dotsWrap.appendChild(d);
 });
 function goTo(i){
+  if(countdownLocked&&i!==0)return;
   current=Math.max(0,Math.min(scenes.length-1,i));
   scenes.forEach(function(s,j){s.classList.toggle("active",j===current)});
   $$(".dot",dotsWrap).forEach(function(d,j){
@@ -1687,6 +1794,7 @@ function runLoading(done){
   step();
 }
 function openEnvelope(){
+  if(countdownLocked)return;
   if(opened){goTo(1);return}
   opened=true;
   var env=$("#envelope"); env.classList.remove("holding"); env.classList.add("opening");
@@ -2273,6 +2381,59 @@ $("#applyCustomize").addEventListener("click",function(){
   closeCustomize();
   toast("Saved ♥ Add "+suffix()+" to the link so it opens in her name");
 });
+
+/* ---------------- countdown lock (26 Dec, midnight PKT) ----------------
+   Hardcoded instant. At/after it the lock never shows — she is never
+   locked out. Every tick recomputes from Date.now(), so tab sleep or
+   backgrounding cannot drift it; returning to the tab rechecks at once. */
+var CD_TARGET=Date.parse("2026-12-26T00:00:00+05:00");
+var cdTimer=null, cdDone=false;
+function cdPad(n){return (n<10?"0":"")+n}
+function cdSet(id,val){
+  var el=$(id);
+  if(el.textContent!==val){
+    el.textContent=val;
+    if(!reduced){el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick")}
+  }
+}
+function cdUnlock(celebrate){
+  if(cdDone)return;
+  cdDone=true; countdownLocked=false;
+  clearInterval(cdTimer); cdTimer=null;
+  var cd=$("#countdown");
+  document.body.classList.remove("countdown-locked");
+  if(celebrate){
+    excite("#countdownMascot");
+    spawn(W/2,H*0.36,{count:26,speed:4.6,size:5.5,types:["heart","circle"],gravity:0.05,life:115});
+    petalRain();
+    if(navigator.vibrate)navigator.vibrate([40,60,90]);
+    toast("Midnight ho gayi, "+state.nick+" ♥ Happy birthday!");
+    cd.classList.add("leaving");
+    setTimeout(function(){cd.classList.remove("show","leaving")},reduced?60:760);
+  }else{
+    cd.classList.remove("show","leaving");
+  }
+  goTo(0);
+}
+function cdTick(){
+  var diff=CD_TARGET-Date.now();
+  if(diff<=0){cdUnlock(true);return}
+  var s=Math.ceil(diff/1000);
+  cdSet("#cdH",cdPad(Math.floor(s/3600)));
+  cdSet("#cdM",cdPad(Math.floor(s%3600/60)));
+  cdSet("#cdS",cdPad(s%60));
+}
+if(countdownLocked){
+  cdTick();
+  cdTimer=setInterval(cdTick,250);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)cdTick()});
+  window.addEventListener("focus",cdTick);
+  window.addEventListener("pageshow",cdTick);
+}else{
+  cdDone=true;
+  $("#countdown").classList.remove("show");
+  document.body.classList.remove("countdown-locked");
+}
 
 /* ---------------- init ---------------- */
 applyNames();
