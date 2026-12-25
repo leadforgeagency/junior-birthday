@@ -831,6 +831,81 @@ body.modal-open{overflow:hidden}
   .scene{padding-top:12px}
   .mascot.small{width:60px}
 }
+
+/* ===== PERFORMANCE PASS: same look, transform/opacity-only motion =====
+   Kills per-frame paint: blend-mode grain over everything, backdrop blur
+   over animated balloons, blur/drop-shadow filters on moving layers, and
+   animated box-shadows. Soft radial gradients already carry the glow, so
+   dropping the filters looks the same in a still frame. */
+.grain{mix-blend-mode:normal;opacity:.04;contain:strict;transform:translateZ(0)}
+.stars,.float-balloons{contain:strict}
+.ghost-btn,.nav-btn,.modal-back{backdrop-filter:none;-webkit-backdrop-filter:none}
+.ghost-btn{background:rgba(44,11,22,.74)}
+.nav-btn{background:rgba(62,18,32,.94)}
+.nav-btn.primary{background:linear-gradient(135deg,var(--gold-soft),#D9A441)}
+.modal-back{background:rgba(44,11,22,.88)}
+/* balloons: gradients are already soft — no blur/drop-shadow repaints */
+.balloon .shine,.balloon .shine2,.balloon .knot,.string,
+.float-balloons .fb-shine{filter:none}
+.balloon-slot::before{filter:none}
+.balloon{will-change:transform}
+.string{will-change:transform}
+/* envelope halo/ring: one cached layer each, composited transform only */
+.env-halo{filter:none;will-change:transform,opacity}
+.env-ring{will-change:transform}
+/* cake: no preserve-3d grouping repaint, no filtered flames/drips */
+.cake,.candles{transform-style:flat}
+.cake-glow{filter:none;will-change:transform,opacity}
+.flame{filter:none;animation-duration:.45s}
+.flame::before{animation:none}
+.drips{filter:none}
+.plate-shadow{filter:none}
+.smoke{filter:none;height:52px;transform:translateX(-50%) scaleY(0);transform-origin:50% 100%}
+@keyframes smokeUp{
+  0%{opacity:0;transform:translateX(-50%) translateY(6px) scaleY(.08)}
+  25%{opacity:.9}
+  100%{opacity:0;transform:translateX(-30%) translateY(-16px) scaleY(1)}
+}
+/* mascot / finale heart / seal ring / knife / slice: static equivalents */
+.mascot{filter:none;will-change:transform}
+.finale-heart{filter:none;text-shadow:0 0 22px rgba(199,62,84,.8)}
+.seal-ring circle{filter:none}
+.knife,.slice{filter:none}
+/* fairy lights: glow is a pre-painted radial faded in by opacity,
+   not an animated box-shadow on ~30 bulbs */
+.bulb{transition:background .5s;transition-delay:var(--d,0ms)}
+.bulb::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,rgba(217,164,65,.5),rgba(217,164,65,.16) 55%,transparent 72%);
+  transition:opacity .5s;transition-delay:var(--d,0ms)}
+.bulb.rose-b::after{background:radial-gradient(closest-side,rgba(199,62,84,.48),rgba(199,62,84,.15) 55%,transparent 72%)}
+.lit .bulb,.lit .bulb.rose-b{box-shadow:none}
+.lit .bulb::after{opacity:1}
+/* transitions: transform/opacity only, no animated shadows or `all` */
+.cta{transition:transform .2s}
+.dot::after{transition:width .35s,background-color .35s}
+.toast{transition:opacity .4s,transform .4s}
+.gift-glow{transition:opacity .9s,transform .9s}
+.candle.out .flame{transition:opacity .3s,transform .3s}
+.polaroid .photo{filter:blur(5px) sepia(.6) brightness(1.08);transition:filter 1.4s ease}
+/* ambient layers rest while the customize sheet covers them */
+body.modal-open .float-balloons i,body.modal-open .stars i{animation-play-state:paused}
+/* tab hidden: freeze every ambient animation (JS toggles the class) */
+body.tab-hidden *,body.tab-hidden *::before,body.tab-hidden *::after{animation-play-state:paused!important}
+/* small screens: fewer simultaneous ambient animations */
+@media(max-width:640px){
+  .float-balloons i:nth-child(n+7){display:none}
+  .stars i:nth-child(2n){display:none}
+}
+/* low-end devices (JS adds .low-end): cut ambient work further */
+.low-end .grain{display:none}
+.low-end .float-balloons i:nth-child(n+5){display:none}
+.low-end .stars i:nth-child(2n){display:none}
+.low-end .env-ring{animation:none}
+.low-end .env-halo{animation:none}
+.low-end .cake,.low-end .candles{animation:none;will-change:auto}
+.low-end .cake-glow{animation:none}
+.low-end .mascot{animation-duration:4.5s}
 </style>
 </head>
 <body>
@@ -1093,6 +1168,17 @@ body.modal-open{overflow:hidden}
 (function(){
 "use strict";
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* low-end: few cores, little RAM, or data-saver -> cut ambient work */
+var lowEnd = reduced ||
+  (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+  (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+  !!(navigator.connection && navigator.connection.saveData);
+if(lowEnd)document.documentElement.classList.add("low-end");
+var smallScreen = Math.min(window.innerWidth, window.innerHeight) < 640;
+/* freeze ambient CSS animations while the tab is hidden */
+document.addEventListener("visibilitychange",function(){
+  document.body.classList.toggle("tab-hidden",document.hidden);
+});
 
 /* ---------------- state ---------------- */
 var params = new URLSearchParams(window.location.search);
@@ -1163,7 +1249,7 @@ function applyNames(){
 
 /* ---------------- stars ---------------- */
 (function(){
-  var wrap=$("#stars"), n=reduced?26:80;
+  var wrap=$("#stars"), n=reduced?18:(lowEnd?26:(smallScreen?40:60));
   for(var i=0;i<n;i++){
     var s=document.createElement("i"), size=(Math.random()*2.2+1).toFixed(1);
     s.style.left=(Math.random()*100)+"%"; s.style.top=(Math.random()*100)+"%";
@@ -1189,7 +1275,7 @@ function latexBg(c){
 var CURLY='<svg viewBox="0 0 30 60" aria-hidden="true"><path d="M15 0 C26 10,4 18,15 28 C26 38,4 46,15 60" fill="none" stroke="rgba(247,211,217,.85)" stroke-width="1.7" stroke-linecap="round"/></svg>';
 (function(){
   var wrap=$("#floatBalloons");
-  var n=reduced?4:10;
+  var n=reduced?3:(lowEnd?4:(smallScreen?6:8));
   /* edge-biased lanes so balloons frame the scene, never sit on the text */
   var lanes=[1,7,13,80,86,92,4,89,10,83];
   for(var i=0;i<n;i++){
@@ -1201,8 +1287,9 @@ var CURLY='<svg viewBox="0 0 30 60" aria-hidden="true"><path d="M15 0 C26 10,4 1
     b.style.width=w+"px"; b.style.height=(w*1.24)+"px";
     b.style.background=latexBg(c);
     b.style.setProperty("--knot",c.knot);
-    b.style.opacity=String(0.34+depth*0.52);
-    b.style.filter="blur("+((1-depth)*2.4).toFixed(2)+"px) drop-shadow(0 "+Math.round(10+depth*20)+"px "+Math.round(14+depth*22)+"px rgba(0,0,0,.5)) drop-shadow(0 6px 26px "+c.glow+")";
+    /* depth reads through size + opacity only; blur/drop-shadow filters on
+       full-screen travelling layers were a main source of lag */
+    b.style.opacity=String(0.3+depth*0.5);
     b.style.animationDuration=(30-depth*12+Math.random()*10)+"s";
     b.style.animationDelay=(-Math.random()*36)+"s";
     b.innerHTML='<span class="fb-shine"></span><span class="fb-knot"></span><span class="fb-string">'+CURLY+"</span>";
@@ -1213,17 +1300,25 @@ var CURLY='<svg viewBox="0 0 30 60" aria-hidden="true"><path d="M15 0 C26 10,4 1
 /* ---------------- canvas particles ---------------- */
 var canvas=$("#fx"), ctx=canvas.getContext("2d"), W=0,H=0,DPR=1;
 function resize(){
-  DPR=Math.min(window.devicePixelRatio||1,2);
+  /* cap DPR: full-screen canvas at 2-3x was painting 4-9x the pixels */
+  DPR=Math.min(window.devicePixelRatio||1,lowEnd?1.25:1.5);
   W=window.innerWidth; H=window.innerHeight;
-  canvas.width=W*DPR; canvas.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+  canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
 }
-window.addEventListener("resize",resize); resize();
+var resizeTimer=null;
+window.addEventListener("resize",function(){
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(resize,140);
+},{passive:true});
+resize();
 var particles=[], rockets=[];
 var COLORS=["#D9A441","#EBC07A","#C73E54","#F7D3D9","#9E2B40","#FFF3E2","#E07A8A"];
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function spawn(x,y,opts){
   opts=opts||{};
-  var count=reduced?Math.ceil((opts.count||40)/4):(opts.count||40);
+  var count=reduced?Math.ceil((opts.count||40)/4)
+    :(lowEnd?Math.ceil((opts.count||40)*0.65):(opts.count||40));
   for(var i=0;i<count;i++){
     var ang=Math.random()*Math.PI*2, sp=(opts.speed||6)*(0.25+Math.random());
     particles.push({
@@ -1239,20 +1334,27 @@ function spawn(x,y,opts){
       sway:Math.random()*Math.PI*2
     });
   }
-  if(particles.length>450)particles.splice(0,particles.length-450);
+  var cap=lowEnd?200:320;
+  if(particles.length>cap)particles.splice(0,particles.length-cap);
+  ensureLoop();
 }
 function confettiBurst(x,y){spawn(x,y,{count:42,speed:6.5,size:5.2,types:["rect","circle","heart"],life:95})}
-/* glowing cursor / touch sparkles */
+/* glowing cursor / touch sparkles, rAF-throttled */
 (function(){
-  if(reduced)return;
-  var last=0;
+  if(reduced||lowEnd)return;
+  var last=0, queued=false, px=0, py=0;
   document.addEventListener("pointermove",function(e){
-    var now=Date.now(); if(now-last<110)return; last=now;
-    spawn(e.clientX,e.clientY,{count:1,speed:0.6,size:3.6,types:["circle","heart"],gravity:-0.012,drag:0.96,life:42,colors:["#EBC07A","#F7D3D9","#F6DDA8"]});
+    px=e.clientX; py=e.clientY;
+    if(queued)return; queued=true;
+    requestAnimationFrame(function(){
+      queued=false;
+      var now=Date.now(); if(now-last<140)return; last=now;
+      spawn(px,py,{count:1,speed:0.6,size:3.6,types:["circle","heart"],gravity:-0.012,drag:0.96,life:42,colors:["#EBC07A","#F7D3D9","#F6DDA8"]});
+    });
   },{passive:true});
 })();
 function petalRain(){
-  for(var i=0;i<(reduced?6:20);i++){
+  for(var i=0;i<(reduced?6:(lowEnd?10:16));i++){
     particles.push({
       x:Math.random()*W,y:-20-Math.random()*H*0.35,
       vx:(Math.random()-.5)*1.2,vy:1+Math.random()*1.8,g:0.012,drag:0.995,
@@ -1262,6 +1364,7 @@ function petalRain(){
       life:1,decay:1/(240+Math.random()*120),sway:Math.random()*Math.PI*2
     });
   }
+  ensureLoop();
 }
 function launchFirework(){
   rockets.push({
@@ -1269,6 +1372,7 @@ function launchFirework(){
     vy:-(H*0.011+Math.random()*3.2), targetY:H*(0.14+Math.random()*0.34),
     color:pick(COLORS)
   });
+  ensureLoop();
 }
 function drawHeart(s){
   ctx.beginPath();
@@ -1283,20 +1387,37 @@ function setFireworks(on){
   clearInterval(fwTimer);
   if(on&&!reduced){
     launchFirework(); setTimeout(launchFirework,550);
-    fwTimer=setInterval(launchFirework,1500);
+    fwTimer=setInterval(launchFirework,lowEnd?2400:1800);
   }else if(on){
     spawn(W/2,H*0.3,{count:30,speed:5,size:5,types:["circle","heart"],gravity:0.05,life:120});
   }
 }
-(function loop(){
+/* the canvas loop runs only while something is alive on it (or fireworks
+   are on) and pauses with the tab — idle scenes cost zero canvas paint */
+var loopRunning=false, loopRaf=null;
+function ensureLoop(){
+  if(loopRunning||document.hidden)return;
+  loopRunning=true;
+  loopRaf=requestAnimationFrame(loop);
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){
+    if(loopRaf)cancelAnimationFrame(loopRaf);
+    loopRunning=false; loopRaf=null;
+  }else if(particles.length||rockets.length||fireworksOn){
+    ensureLoop();
+  }
+});
+function loop(){
+  loopRaf=null;
   ctx.clearRect(0,0,W,H);
   for(var r=rockets.length-1;r>=0;r--){
     var rk=rockets[r]; rk.y+=rk.vy; rk.vy+=0.055;
     ctx.globalAlpha=0.95; ctx.fillStyle=rk.color;
     ctx.beginPath(); ctx.arc(rk.x,rk.y,2.6,0,Math.PI*2); ctx.fill();
-    if(Math.random()<0.5)spawn(rk.x,rk.y+6,{count:1,speed:0.4,size:2,types:["circle"],gravity:0.02,life:28,colors:["#F6DDA8"]});
+    if(Math.random()<0.35)spawn(rk.x,rk.y+6,{count:1,speed:0.4,size:2,types:["circle"],gravity:0.02,life:28,colors:["#F6DDA8"]});
     if(rk.y<=rk.targetY||rk.vy>-1.4){
-      spawn(rk.x,rk.y,{count:44,speed:5.2,types:["circle","heart"],gravity:0.045,drag:0.972,life:95,size:4.4,colors:[rk.color,"#FFF3E2","#F7D3D9"]});
+      spawn(rk.x,rk.y,{count:36,speed:5.2,types:["circle","heart"],gravity:0.045,drag:0.972,life:95,size:4.4,colors:[rk.color,"#FFF3E2","#F7D3D9"]});
       rockets.splice(r,1);
     }
   }
@@ -1315,8 +1436,12 @@ function setFireworks(on){
     ctx.restore();
   }
   ctx.globalAlpha=1;
-  requestAnimationFrame(loop);
-})();
+  if(particles.length||rockets.length||fireworksOn){
+    loopRaf=requestAnimationFrame(loop);
+  }else{
+    loopRunning=false; /* idle: canvas fully asleep until next burst */
+  }
+}
 
 /* ---------------- music (synthesized Happy Birthday) ---------------- */
 var audioCtx=null, musicOn=false, musicTimers=[], masterGain=null;
@@ -1479,10 +1604,10 @@ function openEnvelope(){
     env.classList.remove("holding"); setRing(0);
     if(!opened)$("#holdHint").textContent="So close! Hold it just a little longer ♥";
   }
-  env.addEventListener("pointerdown",begin);
-  env.addEventListener("pointerup",cancel);
-  env.addEventListener("pointerleave",cancel);
-  env.addEventListener("pointercancel",cancel);
+  env.addEventListener("pointerdown",begin,{passive:true});
+  env.addEventListener("pointerup",cancel,{passive:true});
+  env.addEventListener("pointerleave",cancel,{passive:true});
+  env.addEventListener("pointercancel",cancel,{passive:true});
   env.addEventListener("contextmenu",function(e){e.preventDefault()});
   /* keyboard users: Enter/Space fire click with detail 0 */
   env.addEventListener("click",function(e){if(e.detail===0)openEnvelope()});
@@ -1511,7 +1636,7 @@ function buildLights(){
       var b=document.createElement("span");
       b.className="bulb"+((i+row)%3===1?" rose-b":"");
       b.style.left=x+"px"; b.style.top=(y+6)+"px";
-      b.style.transitionDelay=(wrap.classList.contains("lit")?0:(row*count+i)*70)+"ms";
+      b.style.setProperty("--d",(wrap.classList.contains("lit")?0:(row*count+i)*70)+"ms");
       wrap.appendChild(b);
     }
   }
@@ -1648,26 +1773,33 @@ function cutCake(){
 $("#cutBtn").addEventListener("click",cutCake);
 (function(){
   var stage=$("#cakeStage"), knife=$("#knife");
-  var dragging=false, startX=0, startY=0, travelled=0, lastX=0, lastY=0;
+  var dragging=false, startX=0, travelled=0, lastX=0, lastY=0;
+  var stageRect=null, queued=false, moveX=0, moveY=0;
   stage.addEventListener("pointerdown",function(e){
     if(cakeState!=="readyToCut")return;
     if(e.target.closest("button"))return;
     dragging=true; travelled=0;
-    startX=lastX=e.clientX; startY=lastY=e.clientY;
+    startX=lastX=e.clientX; lastY=e.clientY;
+    stageRect=stage.getBoundingClientRect(); /* cached: no layout reads per move */
     cakeState="cutting"; stage.classList.add("cutting");
-  });
+  },{passive:true});
   stage.addEventListener("pointermove",function(e){
     if(!dragging)return;
-    travelled+=Math.hypot(e.clientX-lastX,e.clientY-lastY);
-    lastX=e.clientX; lastY=e.clientY;
-    var r=stage.getBoundingClientRect();
-    var pct=Math.max(4,Math.min(78,(e.clientX-r.left)/r.width*100-8));
-    knife.style.left=pct+"%";
-    knife.style.transform="rotate("+(-24+Math.min(30,travelled/6))+"deg)";
-    if(travelled>130||Math.abs(e.clientX-startX)>110){
-      dragging=false; cutCake();
-    }
-  });
+    moveX=e.clientX; moveY=e.clientY;
+    if(queued)return; queued=true;
+    requestAnimationFrame(function(){
+      queued=false;
+      if(!dragging)return;
+      travelled+=Math.hypot(moveX-lastX,moveY-lastY);
+      lastX=moveX; lastY=moveY;
+      var pct=Math.max(4,Math.min(78,(moveX-stageRect.left)/stageRect.width*100-8));
+      knife.style.left=pct+"%";
+      knife.style.transform="rotate("+(-24+Math.min(30,travelled/6))+"deg)";
+      if(travelled>130||Math.abs(moveX-startX)>110){
+        dragging=false; cutCake();
+      }
+    });
+  },{passive:true});
   function endDrag(){
     if(!dragging)return;
     dragging=false;
@@ -1676,8 +1808,8 @@ $("#cutBtn").addEventListener("click",cutCake);
       $("#candleNote").textContent="One good swipe across the cake, "+state.nick+" — or just tap the button, no judgement ♥";
     }
   }
-  stage.addEventListener("pointerup",endDrag);
-  stage.addEventListener("pointercancel",endDrag);
+  stage.addEventListener("pointerup",endDrag,{passive:true});
+  stage.addEventListener("pointercancel",endDrag,{passive:true});
 })();
 
 /* ---------------- scene 5 : sweet moments polaroids ---------------- */
